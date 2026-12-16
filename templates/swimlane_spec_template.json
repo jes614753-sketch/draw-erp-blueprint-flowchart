@@ -1,0 +1,43 @@
+{
+  "_comment": "ERP蓝图风格泳道图 JSON 模板 v1.4 — 配合 docx-typesetting-from-markdown/scripts/swimlane.py 使用: python swimlane.py spec.json -o out.png。蓝图风格默认参数已内置渲染器（纯白底/细线1.5px/粉色仅用于 manual 人工节点），此处只需设 width 与 node_w=200。跨泳道箭头一律显式 path 且【起点必须在 from 节点边框上】；水平段走目标节点顶边上方15-40px、平行水平线间距≥35px；路径画完必须跑 _geometry_self_check.py 验证零穿框（4 类扫描全过才交付）。",
+  "title": "XX业务流程图（泳道数按涉及系统定，2-5条）",
+  "lanes": ["外部平台", "业务 ERP", "物流部", "财务 ERP", "财务部"],
+  "nodes": [
+    {"id": "start", "lane": 0, "type": "start", "text": "开始", "top": 130},
+    {"id": "demand", "lane": 0, "type": "task", "text": "XX货件需求", "sub": "补货计划驱动", "top": 230},
+    {"id": "doc1", "lane": 1, "type": "doc", "text": "业务单据A", "sub": "需求同步生成", "top": 230},
+    {"id": "doc2", "lane": 2, "type": "paper", "text": "发货单", "sub": "货件列表生成", "top": 400},
+    {"id": "transfer1", "lane": 3, "type": "doc", "text": "直接调拨单①", "sub": "供应商仓→在途仓·发货量", "top": 400},
+    {"id": "customs_doc", "lane": 2, "type": "manual", "text": "报关制单", "sub": "人工提交报关资料", "top": 600},
+    {"id": "transit", "lane": 2, "type": "process", "text": "国际物流在途", "sub": "货代执行", "top": 800},
+    {"id": "customs", "lane": 2, "type": "decision", "text": "海关查验?", "sub": "是:返工·否:放行", "top": 1000},
+    {"id": "sign", "lane": 0, "type": "task", "text": "平台签收", "sub": "回传状态/数量", "top": 1250},
+    {"id": "rework", "lane": 2, "type": "manual", "text": "查验退货返工", "sub": "作废单据·新货件批号转换", "top": 1250},
+    {"id": "sync", "lane": 1, "type": "doc", "text": "签收数据回传", "sub": "货件状态·成本计价", "top": 1480},
+    {"id": "decide", "lane": 1, "type": "decision", "text": "签收=发货?", "sub": "按出入库类型", "top": 1700},
+    {"id": "transfer2", "lane": 3, "type": "doc", "text": "直接调拨单②", "sub": "在途仓→平台仓·补货入库", "top": 2020},
+    {"id": "diff", "lane": 4, "type": "task", "text": "差异单据", "sub": "超签:其他入库·途损:调拨入待处理仓", "top": 2230},
+    {"id": "end", "lane": 4, "type": "end", "text": "结束", "top": 2650}
+  ],
+  "arrows": [
+    {"from": "start", "to": "demand"},
+    {"from": "demand", "to": "doc1", "sync": "同步"},
+    {"from": "doc1", "to": "doc2"},
+    {"from": "doc2", "to": "transfer1", "sync": "发货量", "path": [[840, 435], [925, 435]]},
+    {"from": "doc2", "to": "customs_doc"},
+    {"from": "customs_doc", "to": "transit"},
+    {"from": "transit", "to": "customs"},
+    {"from": "customs", "to": "sign", "note": ["放行提柜"], "path": [[740, 1156], [740, 1210], [164, 1210], [164, 1250]]},
+    {"from": "customs", "to": "rework", "note": ["查验"]},
+    {"from": "sign", "to": "sync"},
+    {"from": "sync", "to": "decide"},
+    {"from": "decide", "to": "transfer2", "note": ["一致"], "path": [[452, 1856], [452, 1980], [1028, 1980], [1028, 2020]]},
+    {"from": "decide", "to": "diff", "note": ["不一致"], "path": [[452, 1856], [452, 2190], [1316, 2190], [1316, 2230]], "note_dx": -90},
+    {"from": "diff", "to": "end"},
+    {"from": "transfer2", "to": "end"}
+  ],
+  "config": {
+    "width": 1480,
+    "node_w": 200
+  }
+}
