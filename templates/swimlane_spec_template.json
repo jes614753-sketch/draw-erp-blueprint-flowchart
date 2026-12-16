@@ -1,5 +1,5 @@
 {
-  "_comment": "ERP蓝图风格泳道图 JSON 模板 v1.4 — 配合 docx-typesetting-from-markdown/scripts/swimlane.py 使用: python swimlane.py spec.json -o out.png。蓝图风格默认参数已内置渲染器（纯白底/细线1.5px/粉色仅用于 manual 人工节点），此处只需设 width 与 node_w=200。跨泳道箭头一律显式 path 且【起点必须在 from 节点边框上】；水平段走目标节点顶边上方15-40px、平行水平线间距≥35px；路径画完必须跑 _geometry_self_check.py 验证零穿框（4 类扫描全过才交付）。",
+  "_comment": "v1.6.0 使用 scripts/swimlane.py 渲染，使用 scripts/_geometry_self_check.py 检查原尺寸 PNG。冲突时尝试改道，固定拐点可设置 lock_path=true。",
   "title": "XX业务流程图（泳道数按涉及系统定，2-5条）",
   "lanes": ["外部平台", "业务 ERP", "物流部", "财务 ERP", "财务部"],
   "nodes": [

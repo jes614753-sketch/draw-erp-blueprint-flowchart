@@ -26,25 +26,35 @@
 把整个目录放进技能目录即可：
 
 ```bash
-# 用户级
+# Codex 用户级
+git clone https://github.com/jes614753-sketch/draw-erp-blueprint-flowchart.git ~/.codex/skills/draw-erp-blueprint-flowchart
+
+# WorkBuddy 用户级
 git clone https://github.com/jes614753-sketch/draw-erp-blueprint-flowchart.git ~/.workbuddy/skills/draw-erp-blueprint-flowchart
 
 # 或项目级
 git clone https://github.com/jes614753-sketch/draw-erp-blueprint-flowchart.git .workbuddy/skills/draw-erp-blueprint-flowchart
 ```
 
-## 依赖
+## v1.6.0 快速验证
 
-渲染需要 `docx-typesetting-from-markdown` 技能里的两个脚本，本仓库不含：
+进入技能根目录。安装 Python 3.10+ 和中文字体后运行以下命令。仓库已包含独立渲染与检查脚本。
 
-1. `scripts/swimlane.py`：JSON 规格渲染 PNG，用法 `python swimlane.py spec.json -o out.png`。输入 JSON 是唯一位置参数，输出必须用 `-o`。
-2. `scripts/_geometry_self_check.py`：几何扫描，用法 `python _geometry_self_check.py spec.json rendered.png`。
+```bash
+python -m pip install "Pillow>=10"
+python scripts/swimlane.py templates/swimlane_spec_template.json -o preview.png
+python scripts/_geometry_self_check.py templates/swimlane_spec_template.json preview.png
+python scripts/test_swimlane.py
+```
 
-渲染解释器需带 PIL。
+自检通过显示 GEOMETRY_OK。出现 REVIEW_REQUIRED 表示仍有交叉，需要复核。脚本会尝试改道。要固定某条折线，可同时提供 path 与 lock_path=true。字体路径可在 config.font_candidates 中指定。
 
 ## 目录
 
 ```
+scripts/swimlane.py                   渲染泳道图
+scripts/_geometry_self_check.py       检查布局与原图
+scripts/test_swimlane.py              回归测试
 SKILL.md                              主流程：目的确认、画前必答、模式选择、落图、渲染、自检、配套文档、成册
 references/symbols.md                 9 符号体系、流程编号与 KCP 标注、图例页要求
 references/patterns.md                8 类画法模式与异常分支画法
